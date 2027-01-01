@@ -137,8 +137,34 @@ def rotate_quarter(image, turns=1):
 
     return rotated
 
-# Step 6 - adjust_light (not yet solved)
-# TODO: implement
+# Step 6 - adjust_light
+def adjust_light(image, brightness=0.0, contrast=1.0):
+    """
+    Adjust the brightness and contrast of an image.
+
+    Contrast is applied relative to middle gray (0.5), followed
+    by the brightness adjustment. Pixel values are then clipped
+    to the range [0.0, 1.0].
+
+    Parameters:
+        image (np.ndarray): Input floating-point image with values
+                            in the range [0.0, 1.0].
+        brightness (float): Amount added to every pixel.
+        contrast (float): Factor controlling the distance of each
+                          pixel from middle gray (0.5).
+
+    Returns:
+        np.ndarray: A new adjusted image with values limited
+                    to the range [0.0, 1.0].
+    """
+    # Adjust contrast relative to middle gray.
+    adjusted = (image - 0.5) * contrast + 0.5
+
+    # Apply brightness adjustment.
+    adjusted = adjusted + brightness
+
+    # Clip pixel values to the valid range and return a new array.
+    return np.clip(adjusted, 0.0, 1.0)
 
 # Step 7 - to_grayscale (not yet solved)
 # TODO: implement

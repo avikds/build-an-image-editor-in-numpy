@@ -15,7 +15,7 @@ python scaffold.py
 - [x] **3.** crop
 - [x] **4.** flip
 - [x] **5.** rotate_quarter
-- [ ] **6.** adjust_light
+- [x] **6.** adjust_light
 - [ ] **7.** to_grayscale
 - [ ] **8.** color_mask
 - [ ] **9.** blend
