@@ -166,8 +166,33 @@ def adjust_light(image, brightness=0.0, contrast=1.0):
     # Clip pixel values to the valid range and return a new array.
     return np.clip(adjusted, 0.0, 1.0)
 
-# Step 7 - to_grayscale (not yet solved)
-# TODO: implement
+# Step 7 - to_grayscale
+def to_grayscale(image):
+    """
+    Convert an RGB image into a grayscale image using weighted
+    contributions from the red, green, and blue channels.
+
+    Parameters:
+        image (np.ndarray): Input floating-point RGB image of shape
+                            (H, W, 3).
+
+    Returns:
+        np.ndarray: Grayscale image of shape (H, W), containing
+                    floating-point pixel values.
+    """
+    # Extract the red, green, and blue channels.
+    red = image[:, :, 0]
+    green = image[:, :, 1]
+    blue = image[:, :, 2]
+
+    # Calculate grayscale values using the specified weights.
+    grayscale = (
+        0.299 * red
+        + 0.587 * green
+        + 0.114 * blue
+    )
+
+    return grayscale
 
 # Step 8 - color_mask (not yet solved)
 # TODO: implement
