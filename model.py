@@ -340,6 +340,101 @@ def box_blur(image, radius):
     # Divide by the window area to calculate the average.
     return blurred / window_area
 
-# Step 12 - edit_image (not yet solved)
-# TODO: implement
+# Step 12 - edit_image
+def edit_image(image, operations):
+    """
+    Apply a sequence of editing operations to a uint8 RGB image.
+
+    The image is converted to float64 before editing and converted
+    back to uint8 after all operations have been completed.
+
+    Supported operations:
+        - crop: Extract a rectangular region.
+        - flip: Mirror the image horizontally or vertically.
+        - rotate: Rotate the image by quarter turns.
+        - light: Adjust brightness and contrast.
+        - blur: Apply a box blur.
+        - gray: Convert the image to grayscale while preserving
+                the three-channel RGB shape.
+        - recolor: Replace pixels matching a specified color.
+
+    Parameters:
+        image (np.ndarray): Input uint8 RGB image of shape (H, W, 3).
+        operations (list): List of (name, options) pairs, where
+                           options is a dictionary of operation
+                           parameters.
+
+    Returns:
+        np.ndarray: Edited uint8 RGB image.
+
+    Raises:
+        ValueError: If an unsupported operation name is provided.
+    """
+    # Convert the stored uint8 image into float64 values in [0, 1].
+    result = to_float(image)
+
+    # Apply each operation sequentially.
+    for name, options in operations:
+
+        if name == "crop":
+            result = crop(
+                result,
+                options["top"],
+                options["left"],
+                options["height"],
+                options["width"]
+            )
+
+        elif name == "flip":
+            result = flip(
+                result,
+                options["direction"]
+            )
+
+        elif name == "rotate":
+            result = rotate_quarter(
+                result,
+                turns=options.get("turns", 1)
+            )
+
+        elif name == "light":
+            result = adjust_light(
+                result,
+                brightness=options.get("brightness", 0.0),
+                contrast=options.get("contrast", 1.0)
+            )
+
+        elif name == "blur":
+            result = box_blur(
+                result,
+                options["radius"]
+            )
+
+        elif name == "gray":
+            # Calculate grayscale values using the weighted RGB sum.
+            gray = to_grayscale(result)
+
+            # Repeat grayscale values across all three color channels.
+            result = np.repeat(
+                gray[:, :, np.newaxis],
+                3,
+                axis=2
+            )
+
+        elif name == "recolor":
+            # Find pixels whose colors match the target color.
+            mask = color_mask(
+                result,
+                options["color"],
+                options["tolerance"]
+            )
+
+            # Replace matching pixels with the new RGB color.
+            result[mask] = options["new_color"]
+
+        else:
+            raise ValueError(f"Unsupported operation: {name}")
+
+    # Convert the final edited image back to uint8.
+    return to_uint8(result)
 
