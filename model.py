@@ -40,8 +40,42 @@ def to_uint8(image):
     image = np.clip(image, 0.0, 1.0)
     return np.round(image * 255).astype(np.uint8)
 
-# Step 3 - crop (not yet solved)
-# TODO: implement
+# Step 3 - crop
+def crop(image, top, left, height, width):
+    """
+    Extract a rectangular region from an image and return it as a copy.
+
+    Parameters:
+        image (np.ndarray): Input image of shape (H, W) or (H, W, 3).
+        top (int): Starting row of the rectangle.
+        left (int): Starting column of the rectangle.
+        height (int): Number of rows to extract.
+        width (int): Number of columns to extract.
+
+    Returns:
+        np.ndarray: A copy of the cropped image region.
+
+    Raises:
+        ValueError: If the crop dimensions are less than 1 or the
+                    requested rectangle extends outside the image.
+    """
+    image_height, image_width = image.shape[:2]
+
+    # Validate crop dimensions.
+    if height < 1 or width < 1:
+        raise ValueError("Crop height and width must be at least 1.")
+
+    # Ensure the requested rectangle lies entirely within the image.
+    if (
+        top < 0
+        or left < 0
+        or top + height > image_height
+        or left + width > image_width
+    ):
+        raise ValueError("Crop rectangle lies outside the image.")
+
+    # Extract the rectangle and return an independent copy.
+    return image[top:top + height, left:left + width].copy()
 
 # Step 4 - flip (not yet solved)
 # TODO: implement

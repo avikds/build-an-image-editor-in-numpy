@@ -12,7 +12,7 @@ python scaffold.py
 
 - [x] **1.** to_float
 - [x] **2.** to_uint8
-- [ ] **3.** crop
+- [x] **3.** crop
 - [ ] **4.** flip
 - [ ] **5.** rotate_quarter
 - [ ] **6.** adjust_light
