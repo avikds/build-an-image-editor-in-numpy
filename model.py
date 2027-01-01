@@ -77,11 +77,65 @@ def crop(image, top, left, height, width):
     # Extract the rectangle and return an independent copy.
     return image[top:top + height, left:left + width].copy()
 
-# Step 4 - flip (not yet solved)
-# TODO: implement
+# Step 4 - flip
+def flip(image, direction):
+    """
+    Mirror an image horizontally or vertically.
 
-# Step 5 - rotate_quarter (not yet solved)
-# TODO: implement
+    Parameters:
+        image (np.ndarray): Input image of shape (H, W) or (H, W, 3).
+        direction (str): "horizontal" to swap left and right,
+                         or "vertical" to swap top and bottom.
+
+    Returns:
+        np.ndarray: A new flipped array that does not share memory
+                    with the original image.
+
+    Raises:
+        ValueError: If direction is neither "horizontal" nor "vertical".
+    """
+    # Select the axis along which the image should be flipped.
+    if direction == "horizontal":
+        axis = 1
+    elif direction == "vertical":
+        axis = 0
+    else:
+        raise ValueError(
+            "Direction must be either 'horizontal' or 'vertical'."
+        )
+
+    # Flip the image and return an independent copy.
+    return np.flip(image, axis=axis).copy()
+
+# Step 5 - rotate_quarter
+def rotate_quarter(image, turns=1):
+    """
+    Rotate an image clockwise by turns * 90 degrees.
+
+    Parameters:
+        image (np.ndarray): Input image of shape (H, W) or (H, W, 3).
+        turns (int): Number of clockwise 90-degree rotations.
+                     Negative values rotate counterclockwise.
+
+    Returns:
+        np.ndarray: A new rotated array that does not share memory
+                    with the original image.
+    """
+    # Normalize turns so that negative values and full rotations work.
+    turns = turns % 4
+
+    # Return an independent copy if no rotation is needed.
+    if turns == 0:
+        return image.copy()
+
+    rotated = image
+
+    for _ in range(turns):
+        # Swap the height and width axes, then flip horizontally.
+        # This produces a 90-degree clockwise rotation.
+        rotated = flip(np.swapaxes(rotated, 0, 1), "horizontal")
+
+    return rotated
 
 # Step 6 - adjust_light (not yet solved)
 # TODO: implement
