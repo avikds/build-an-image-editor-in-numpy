@@ -17,7 +17,7 @@ python scaffold.py
 - [x] **5.** rotate_quarter
 - [x] **6.** adjust_light
 - [x] **7.** to_grayscale
-- [ ] **8.** color_mask
+- [x] **8.** color_mask
 - [ ] **9.** blend
 - [ ] **10.** pad_edges
 - [ ] **11.** box_blur

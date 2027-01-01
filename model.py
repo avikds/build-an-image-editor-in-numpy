@@ -194,8 +194,31 @@ def to_grayscale(image):
 
     return grayscale
 
-# Step 8 - color_mask (not yet solved)
-# TODO: implement
+# Step 8 - color_mask
+def color_mask(image, color, tolerance):
+    """
+    Find pixels whose Euclidean color distance from a given color
+    is less than or equal to the specified tolerance.
+
+    Parameters:
+        image (np.ndarray): Input floating-point RGB image of shape
+                            (H, W, 3).
+        color (tuple or np.ndarray): Target RGB color with three
+                                    values between 0 and 1.
+        tolerance (float): Maximum allowed Euclidean color distance.
+
+    Returns:
+        np.ndarray: Boolean array of shape (H, W), containing True
+                    for pixels within the specified tolerance.
+    """
+    # Calculate the difference between each pixel and the target color.
+    color_difference = image - np.asarray(color)
+
+    # Calculate the Euclidean distance across the RGB channels.
+    distances = np.linalg.norm(color_difference, axis=2)
+
+    # Select pixels whose color distance is within the tolerance.
+    return distances <= tolerance
 
 # Step 9 - blend (not yet solved)
 # TODO: implement
