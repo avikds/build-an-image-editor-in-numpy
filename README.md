@@ -20,7 +20,7 @@ python scaffold.py
 - [x] **8.** color_mask
 - [x] **9.** blend
 - [x] **10.** pad_edges
-- [ ] **11.** box_blur
+- [x] **11.** box_blur
 - [ ] **12.** edit_image
 
 ---

@@ -286,8 +286,59 @@ def pad_edges(image, radius):
     # Use advanced indexing to construct and return the padded image.
     return image[row_indices[:, np.newaxis], col_indices[np.newaxis, :]]
 
-# Step 11 - box_blur (not yet solved)
-# TODO: implement
+# Step 11 - box_blur
+def box_blur(image, radius):
+    """
+    Apply a box blur to an image by replacing each pixel with the
+    mean of its surrounding square window.
+
+    Edge pixels are handled using pad_edges(), which repeats the
+    outermost image pixels.
+
+    Parameters:
+        image (np.ndarray): Input floating-point image of shape
+                            (H, W) or (H, W, 3).
+        radius (int): Radius of the blur window. Must be a
+                      non-negative integer.
+
+    Returns:
+        np.ndarray: A new float64 blurred image with the same
+                    shape as the input image.
+
+    Raises:
+        ValueError: If radius is negative or is not an integer.
+    """
+    # Validate the blur radius.
+    if not isinstance(radius, (int, np.integer)) or radius < 0:
+        raise ValueError("Radius must be a non-negative integer.")
+
+    # Radius zero means no blur; return an independent copy.
+    if radius == 0:
+        return image.astype(np.float64, copy=True)
+
+    height, width = image.shape[:2]
+
+    # Add repeated edge pixels around the image.
+    padded = pad_edges(image, radius)
+
+    # Initialize the output as a float64 array.
+    blurred = np.zeros(image.shape, dtype=np.float64)
+
+    # Calculate the dimensions and area of the square window.
+    window_size = 2 * radius + 1
+    window_area = window_size * window_size
+
+    # Accumulate corresponding pixels from every window position.
+    # This loops over window offsets, not individual image pixels.
+    for row_offset in range(window_size):
+        for col_offset in range(window_size):
+            blurred += padded[
+                row_offset:row_offset + height,
+                col_offset:col_offset + width
+            ]
+
+    # Divide by the window area to calculate the average.
+    return blurred / window_area
 
 # Step 12 - edit_image (not yet solved)
 # TODO: implement
