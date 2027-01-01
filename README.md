@@ -11,7 +11,7 @@ python scaffold.py
 ## Steps
 
 - [x] **1.** to_float
-- [ ] **2.** to_uint8
+- [x] **2.** to_uint8
 - [ ] **3.** crop
 - [ ] **4.** flip
 - [ ] **5.** rotate_quarter
