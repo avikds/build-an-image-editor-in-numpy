@@ -220,8 +220,39 @@ def color_mask(image, color, tolerance):
     # Select pixels whose color distance is within the tolerance.
     return distances <= tolerance
 
-# Step 9 - blend (not yet solved)
-# TODO: implement
+# Step 9 - blend
+def blend(top, bottom, weight):
+    """
+    Blend two images using a scalar weight or a per-pixel weight array.
+
+    The output is calculated as:
+        weight * top + (1 - weight) * bottom
+
+    Parameters:
+        top (np.ndarray): First floating-point image.
+        bottom (np.ndarray): Second floating-point image with the
+                             same shape as top.
+        weight (float or np.ndarray): Blending weight. A scalar
+                                      applies to the entire image,
+                                      while an (H, W) array provides
+                                      an individual weight per pixel.
+                                      Boolean masks are also supported.
+
+    Returns:
+        np.ndarray: A new blended image with the same shape as top.
+    """
+    weight = np.asarray(weight)
+
+    # Convert boolean masks to numeric weights (True = 1, False = 0).
+    if weight.dtype == np.bool_:
+        weight = weight.astype(np.float64)
+
+    # Add a channel dimension for per-pixel weights on RGB images.
+    if weight.ndim == 2 and top.ndim == 3:
+        weight = weight[..., np.newaxis]
+
+    # Blend the two images using NumPy broadcasting.
+    return weight * top + (1 - weight) * bottom
 
 # Step 10 - pad_edges (not yet solved)
 # TODO: implement
