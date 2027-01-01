@@ -19,7 +19,7 @@ python scaffold.py
 - [x] **7.** to_grayscale
 - [x] **8.** color_mask
 - [x] **9.** blend
-- [ ] **10.** pad_edges
+- [x] **10.** pad_edges
 - [ ] **11.** box_blur
 - [ ] **12.** edit_image
 

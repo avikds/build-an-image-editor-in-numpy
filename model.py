@@ -254,8 +254,37 @@ def blend(top, bottom, weight):
     # Blend the two images using NumPy broadcasting.
     return weight * top + (1 - weight) * bottom
 
-# Step 10 - pad_edges (not yet solved)
-# TODO: implement
+# Step 10 - pad_edges
+def pad_edges(image, radius):
+    """
+    Add a border around an image by repeating its outermost pixels.
+
+    Each new pixel is assigned the value of the nearest pixel
+    from the original image. This also preserves the corner pixels.
+
+    Parameters:
+        image (np.ndarray): Input image of shape (H, W) or (H, W, 3).
+        radius (int): Number of border rows and columns to add.
+                      Must be a non-negative integer.
+
+    Returns:
+        np.ndarray: A new padded image with shape
+                    (H + 2 * radius, W + 2 * radius)
+                    or (H + 2 * radius, W + 2 * radius, 3).
+    """
+    # Get the original image dimensions.
+    height, width = image.shape[:2]
+
+    # Generate row and column positions, including the border.
+    row_indices = np.arange(-radius, height + radius)
+    col_indices = np.arange(-radius, width + radius)
+
+    # Clamp indices to the valid image boundaries.
+    row_indices = np.clip(row_indices, 0, height - 1)
+    col_indices = np.clip(col_indices, 0, width - 1)
+
+    # Use advanced indexing to construct and return the padded image.
+    return image[row_indices[:, np.newaxis], col_indices[np.newaxis, :]]
 
 # Step 11 - box_blur (not yet solved)
 # TODO: implement
